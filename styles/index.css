@@ -1,0 +1,360 @@
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0a0a14;
+        font-family: 'Courier New', monospace;
+        color: #f4f4f4;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+    }
+
+    #game-container {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    canvas {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+    }
+
+    /* HUD superior */
+    #hud {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 10;
+        padding: 6px 10px;
+        background: rgba(15, 15, 30, 0.85);
+        border: 2px solid #566c86;
+        border-radius: 3px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        line-height: 1.5;
+        pointer-events: none;
+        image-rendering: pixelated;
+        max-width: 180px;
+    }
+
+    #hud .titulo {
+        color: #73eff7;
+        font-weight: bold;
+        margin-bottom: 3px;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    #hud .chispas {
+        color: #ffcd75;
+        font-weight: bold;
+    }
+
+    #hud .ayuda {
+        color: #94b0c2;
+        font-size: 9px;
+        margin-top: 4px;
+    }
+
+    /* Caja de diálogo */
+    #dialogue {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 18px 22px 22px;
+        background: rgba(10, 12, 25, 0.94);
+        border-top: 3px solid #41a6f6;
+        color: #f4f4f4;
+        font-size: 15px;
+        line-height: 1.55;
+        min-height: 110px;
+        display: none;
+        z-index: 25;
+        pointer-events: none;
+        font-family: 'Courier New', monospace;
+    }
+
+    #dialogue .name {
+        color: #ffcd75;
+        font-weight: bold;
+        margin-bottom: 8px;
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-shadow: 1px 1px 0 #1a1c2c;
+    }
+
+    #dialogue .text {
+        color: #f4f4f4;
+    }
+
+    #dialogue .hint {
+        color: #94b0c2;
+        font-size: 10px;
+        margin-top: 12px;
+        text-align: right;
+        letter-spacing: 1px;
+        animation: blink 1s steps(2) infinite;
+    }
+
+    @keyframes blink {
+        50% {
+            opacity: 0.4;
+        }
+    }
+
+    /* Notificación flotante */
+    #toast {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(15, 15, 30, 0.95);
+        border: 3px solid #ffcd75;
+        border-radius: 4px;
+        padding: 14px 28px;
+        color: #ffcd75;
+        font-weight: bold;
+        font-size: 16px;
+        letter-spacing: 2px;
+        text-align: center;
+        z-index: 22;
+        display: none;
+        text-shadow: 2px 2px 0 #1a1c2c;
+        pointer-events: none;
+    }
+
+    /* Controles táctiles */
+    #touch-controls {
+        position: absolute;
+        bottom: 14px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 18px;
+        z-index: 18;
+        pointer-events: none;
+    }
+
+    #dpad {
+        position: relative;
+        width: 132px;
+        height: 132px;
+        pointer-events: auto;
+    }
+
+    .dpad-btn {
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        background: rgba(60, 80, 120, 0.55);
+        border: 2px solid #94b0c2;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #f4f4f4;
+        font-size: 20px;
+        font-weight: bold;
+        touch-action: none;
+        cursor: pointer;
+        backdrop-filter: blur(2px);
+    }
+
+    .dpad-btn.pressed,
+    .dpad-btn:active {
+        background: rgba(80, 150, 230, 0.85);
+        border-color: #73eff7;
+        transform: scale(0.94);
+    }
+
+    .dpad-up {
+        top: 0;
+        left: 44px;
+    }
+
+    .dpad-down {
+        bottom: 0;
+        left: 44px;
+    }
+
+    .dpad-left {
+        top: 44px;
+        left: 0;
+    }
+
+    .dpad-right {
+        top: 44px;
+        right: 0;
+    }
+
+    #action-btn {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: rgba(180, 70, 80, 0.6);
+        border: 3px solid #ef7d57;
+        color: #fff;
+        font-weight: bold;
+        font-size: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: auto;
+        align-self: flex-end;
+        touch-action: none;
+        cursor: pointer;
+        box-shadow: 0 0 12px rgba(239, 125, 87, 0.4);
+    }
+
+    #action-btn.pressed,
+    #action-btn:active {
+        background: rgba(220, 90, 80, 0.85);
+        transform: scale(0.92);
+    }
+
+    /* Pantalla de título */
+    #title-screen {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, #1a1c2c 0%, #0a0a14 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 30;
+        text-align: center;
+        padding: 20px;
+    }
+
+    #title-screen h1 {
+        font-size: clamp(26px, 6.5vw, 54px);
+        color: #ffcd75;
+        text-shadow: 3px 3px 0 #b13e53, 6px 6px 0 #1a1c2c;
+        letter-spacing: 3px;
+        margin-bottom: 6px;
+        font-family: 'Courier New', monospace;
+    }
+
+    #title-screen .subtitle {
+        color: #73eff7;
+        font-size: clamp(11px, 2.8vw, 16px);
+        margin-bottom: 26px;
+        letter-spacing: 4px;
+    }
+
+    #title-screen .story {
+        max-width: 580px;
+        color: #94b0c2;
+        font-size: clamp(11px, 2.4vw, 14px);
+        line-height: 1.7;
+        margin-bottom: 28px;
+        padding: 0 18px;
+    }
+
+    #title-screen .story strong {
+        color: #ffcd75;
+    }
+
+    #start-btn {
+        padding: 13px 34px;
+        background: #41a6f6;
+        color: #0a0a14;
+        border: none;
+        border-bottom: 4px solid #29366f;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        cursor: pointer;
+        border-radius: 3px;
+        touch-action: manipulation;
+    }
+
+    #start-btn:active {
+        transform: translateY(2px);
+        border-bottom-width: 2px;
+    }
+
+    #title-credit {
+        position: absolute;
+        bottom: 12px;
+        color: #566c86;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    /* Pantalla de victoria */
+    #win-screen {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 12, 25, 0.96);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 40;
+        text-align: center;
+        padding: 20px;
+    }
+
+    #win-screen h1 {
+        color: #ffcd75;
+        font-size: clamp(22px, 5.5vw, 44px);
+        text-shadow: 3px 3px 0 #38b764;
+        letter-spacing: 2px;
+        margin-bottom: 14px;
+        font-family: 'Courier New', monospace;
+    }
+
+    #win-screen p {
+        color: #94b0c2;
+        max-width: 480px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+        font-size: 13px;
+    }
+
+    #restart-btn {
+        padding: 12px 28px;
+        background: #38b764;
+        color: #0a0a14;
+        border: none;
+        border-bottom: 4px solid #257179;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 3px;
+    }
+
+    #restart-btn:active {
+        transform: translateY(2px);
+        border-bottom-width: 2px;
+    }
+
+    /* Mostrar controles táctiles solo en dispositivos táctiles */
+    @media (hover: none) and (pointer: coarse) {
+        #touch-controls {
+            display: flex;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        #touch-controls {
+            display: none;
+        }
+    }

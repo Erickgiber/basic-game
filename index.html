@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>El Último Destello - Pixel RPG</title>
+  <link rel="stylesheet" href="styles/index.css">
+</head>
+
+<body>
+  <div id="game-container"></div>
+
+  <div id="hud">
+    <div class="titulo">EL ÚLTIMO DESTELLO</div>
+    <div>Chispas: <span class="chispas" id="chispas-count">0 / 3</span></div>
+    <div class="ayuda" id="hud-ayuda">Flechas/WASD: mover<br>Espacio/E: interactuar</div>
+  </div>
+
+  <div id="dialogue">
+    <div class="name" id="dialogue-name"></div>
+    <div class="text" id="dialogue-text"></div>
+    <div class="hint" id="dialogue-hint">▶ Toca A / Espacio para continuar</div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="touch-controls">
+    <div id="dpad">
+      <div class="dpad-btn dpad-up" data-dir="up">▲</div>
+      <div class="dpad-btn dpad-down" data-dir="down">▼</div>
+      <div class="dpad-btn dpad-left" data-dir="left">◀</div>
+      <div class="dpad-btn dpad-right" data-dir="right">▶</div>
+    </div>
+    <div id="action-btn">A</div>
+  </div>
+
+  <div id="title-screen">
+    <h1>EL ÚLTIMO DESTELLO</h1>
+    <div class="subtitle">~ Una aventura de píxeles ~</div>
+    <div class="story">
+      En un tiempo olvidado, el <strong>Bosque de Lumen</strong> brillaba con la luz del <strong>Gran Árbol</strong>.
+      Pero una sombra cayó sobre la tierra, y el árbol perdió su fulgor.
+      Las <strong>Chispas de Luz</strong> se esparcieron por el bosque, ocultas entre árboles y piedras.
+      <br><br>
+      Eres <strong>Lumil</strong>, el último descendiente de los Guardianes de Luz.
+      Recoge las tres chispas y devuelve la vida al Gran Árbol.
+    </div>
+    <button id="start-btn">▶ COMENZAR AVENTURA</button>
+    <div id="title-credit"> Phaser 3 · Pixel Art · Hecho con código</div>
+  </div>
+
+  <div id="win-screen">
+    <h1>¡LA LUZ HA RETORNADO!</h1>
+    <p>El Gran Árbol vuelve a brillar. El bosque despierta. Tu misión ha terminado, joven Guardián de Luz.</p>
+    <button id="restart-btn">▶ JUGAR DE NUEVO</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+  <script src="./scripts/main.js"></script>
+</body>
+
+</html>
